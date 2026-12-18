@@ -20,19 +20,41 @@ Uint8List? foodImage(FoodItem food) {
 }
 
 /// Catalog card: plate (or photo), name, kcal and the macro DNA bar.
-class FoodCard extends StatelessWidget {
+class FoodCard extends StatefulWidget {
   final FoodItem food;
   final VoidCallback onTap;
 
   const FoodCard({super.key, required this.food, required this.onTap});
 
   @override
+  State<FoodCard> createState() => _FoodCardState();
+}
+
+class _FoodCardState extends State<FoodCard> {
+  Uint8List? _image;
+
+  @override
+  void initState() {
+    super.initState();
+    _image = foodImage(widget.food);
+  }
+
+  @override
+  void didUpdateWidget(covariant FoodCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.food.imageBase64 != widget.food.imageBase64) {
+      _image = foodImage(widget.food);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final food = widget.food;
     final t = AppTokens.of(context);
     final l10n = AppLocalizations.of(context)!;
 
     return Pressable(
-      onTap: onTap,
+      onTap: widget.onTap,
       semanticLabel: food.name,
       child: Container(
         padding: const EdgeInsets.all(14),
@@ -44,7 +66,7 @@ class FoodCard extends StatelessWidget {
               carbs: food.carbs,
               fat: food.fat,
               size: 52,
-              image: foodImage(food),
+              image: _image,
             ),
             const Spacer(),
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [

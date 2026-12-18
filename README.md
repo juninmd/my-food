@@ -1,8 +1,8 @@
 <div align="center">
 
-<!-- TODO(screenshot): home dashboard with the daily plan and calorie/macro bars; hero image for the header (no icon in the repo yet) -->
-
 # 🥗 WebDiet (Meal Planning)
+
+<img src="docs/screenshots/home.png" alt="WebDiet Today dashboard with calorie and macro rings, water tracker, quote and daily meals" width="820" />
 
 **A modern meal planning and health application built with Flutter and Node.js.**<br/>
 Daily meal plan, calorie and macro totals, and a shopping list, in English and Portuguese.
@@ -27,11 +27,17 @@ WebDiet is a meal planning app for patients and nutritionists. It is built to re
 - **Bilingual**: English and Portuguese, selected from the device locale.
 - **Alive, in light and dark**: animated macro orbit, water glass and meal slot, following the system theme. See the [redesign proposal](docs/redesign/webdiet-pulse.html).
 
-Orchestrated by **Jules-Architect** and **Chef-Domain**, the AI personas defined in [AGENTS.md](AGENTS.md).
-
 ## 📸 Tour
 
-TODO(screenshot): home dashboard (daily plan, calorie and macro bars), meal detail, food catalog, BMI calculator, shopping list. Captures must come from the running app.
+Screenshots captured from the running Flutter web build.
+
+| 🛒 Shopping list | 🗂️ Food catalog |
+|---|---|
+| ![Shopping list grouped by aisle](docs/screenshots/shopping-list.png) | ![Food catalog grid with search and macro filters](docs/screenshots/food-catalog.png) |
+
+| 🧰 Tools | ⚖️ BMI calculator |
+|---|---|
+| ![Tools tab with BMI, random recipe, AI recommendation and catalog](docs/screenshots/tools.png) | ![BMI calculator with gauge and sliders](docs/screenshots/bmi.png) |
 
 ## 🚀 Getting Started
 
@@ -84,7 +90,7 @@ The build uses `--base-href` from `actions/configure-pages`, so the app works fr
 - **Calorie suggestion**: the Surprise me action on the home page picks the breakfast/lunch/dinner combination closest to the daily calorie target by checking every combination (`lib/services/ai_recommendation_service.dart`). It is rule-based, not an external AI service.
 - **Nutrient dashboard**: calorie total, protein, carbs, and fat progress bars, plus a water intake counter.
 - **Shopping list**: groups the ingredients of the day's meals and marks items as bought.
-- **Food catalog**: add, edit, and delete foods with calories and macros; attach a photo (`lib/pages/food_catalog_page.dart`, `lib/pages/food_form_page.dart`).
+- **Food catalog**: add, edit, and delete foods with calories and macros; attach a photo; search ignoring case and accents, and filter by high protein, low carb, or light (`lib/pages/food_catalog_page.dart`, `lib/pages/food_form_page.dart`, `lib/utils/food_filters.dart`).
 - **BMI calculator**: body mass index with a category label (`lib/utils/bmi_calculator.dart`).
 - **Random content**: a motivational quote and a random recipe from keyless public APIs.
 
@@ -124,10 +130,11 @@ flowchart LR
 ```sh
 pnpm install              # Node dependencies from pnpm-lock.yaml
 pnpm start                # serve build/web on $PORT (default 8080)
-pnpm run build:server     # compile server.ts with tsc (writes dist/)
+pnpm run build            # compile server.ts with tsc (writes dist/); alias: build:server
 pnpm run release          # semantic-release: tags and GitHub releases (maintainers only)
 flutter pub get           # Dart dependencies
 flutter gen-l10n          # regenerate lib/l10n/generated from app_en.arb and app_pt.arb
+flutter analyze           # static analysis (flutter_lints)
 flutter run               # run the app in debug mode
 flutter test              # unit and widget tests in test/
 flutter build web --release   # production web build into build/web
@@ -163,6 +170,7 @@ This project follows the **Antigravity** code standards from [AGENTS.md](AGENTS.
 ## ⚠️ Known limitations
 
 - No accounts or cloud sync. Foods and settings stay on the device.
+- Food photos are downscaled when picked (max 1024 px, quality 80) and stored as base64 in `shared_preferences`; very large catalogs still share the browser or device preferences quota.
 - Meal options are static sample data in `lib/data/meal_data.dart`; all nine entries share one placeholder photo (`assets/images/lanche.jpg`).
 - The calorie suggestion only chooses among the static meal options.
 - The quote and recipe features depend on third-party APIs that may be unavailable.

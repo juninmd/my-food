@@ -65,7 +65,12 @@ class _FoodFormPageState extends State<FoodFormPage> {
 
   Future<void> _pickImage() async {
     try {
-      final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+      final XFile? image = await _picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1024,
+        maxHeight: 1024,
+        imageQuality: 80,
+      );
       if (image != null) {
         final bytes = await image.readAsBytes();
         setState(() {
