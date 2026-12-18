@@ -11,6 +11,7 @@
   ],
   "scripts": {
     "start": "tsx server.ts",
+    "build": "tsc",
     "build:server": "tsc",
     "release": "NODE_OPTIONS='--import tsx' semantic-release -e ./release.config.ts"
   },

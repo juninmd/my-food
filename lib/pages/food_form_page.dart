@@ -48,7 +48,11 @@ class _FoodFormPageState extends State<FoodFormPage> {
     _fatController = TextEditingController(text: food?.fat.toString() ?? '');
     _imageBase64 = food?.imageBase64;
     if (_imageBase64 != null) {
-      _imageBytes = base64Decode(_imageBase64!);
+      try {
+        _imageBytes = base64Decode(_imageBase64!);
+      } on FormatException {
+        _imageBase64 = null;
+      }
     }
   }
 
