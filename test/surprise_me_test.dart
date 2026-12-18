@@ -73,6 +73,36 @@ void main() {
     expect(prefs.getInt('dinner_index'), 1);
   });
 
+  testWidgets('Surprise Me handles a quote failure during the roll',
+      (WidgetTester tester) async {
+    var requestCount = 0;
+    final client = MockClient((request) async {
+      requestCount++;
+      if (requestCount == 1) {
+        return http.Response(
+            jsonEncode({'quote': 'First Quote', 'author': 'Author 1'}), 200);
+      }
+      return http.Response('Error', 500);
+    });
+    final apiService = ApiService(client: client);
+
+    await tester.pumpWidget(createLocalizedContext(
+      HomePage(apiService: apiService),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('"First Quote" - Author 1'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.handyman_outlined));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('AI Recommendation'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Keep focused and healthy!'), findsOneWidget);
+  });
+
   testWidgets('Surprise Me displays fallback message on API error',
       (WidgetTester tester) async {
     final client = MockClient((request) async {

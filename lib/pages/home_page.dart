@@ -83,6 +83,7 @@ class _HomePageState extends State<HomePage>
     final messenger = ScaffoldMessenger.of(context);
     final best = AiRecommendationService().getBestMealCombination(l10n);
     final quote = _api.fetchQuote();
+    quote.ignore(); // Only attached after the roll; avoid an unhandled error.
     setState(() => _currentIndex = 0);
     _roll.duration = AppMotion.of(context, AppMotion.slot);
     _roll.forward(from: 0).whenComplete(() {

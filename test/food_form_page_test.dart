@@ -77,6 +77,27 @@ void main() {
     expect(find.text('Required'), findsOneWidget);
   });
 
+  testWidgets('FoodFormPage ignores malformed stored image data',
+      (WidgetTester tester) async {
+    final food = FoodItem(
+      id: '1',
+      name: 'Custom Apple',
+      description: 'A very custom apple',
+      calories: 100,
+      protein: 1,
+      carbs: 20,
+      fat: 0,
+      imageBase64: 'not-valid-base64!!',
+    );
+
+    await tester
+        .pumpWidget(createLocalizedContext(FoodFormPage(foodToEdit: food)));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Edit Food'), findsOneWidget);
+    expect(find.text('Custom Apple'), findsOneWidget);
+  });
+
   testWidgets('FoodFormPage saves food successfully and pops',
       (WidgetTester tester) async {
     await tester.pumpWidget(createLocalizedContext(const FoodFormPage()));
